@@ -1,0 +1,7 @@
+# données brutes trop lourdes pour GitHub : à retélécharger avec src/download.py
+data/raw/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.part
+*.tgz

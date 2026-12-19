@@ -1,0 +1,125 @@
+{
+  "fichiers": [
+    {
+      "ville": "Bordeaux",
+      "date": "2025-12-22",
+      "lignes": 12180,
+      "avec_prix": 0
+    },
+    {
+      "ville": "Bordeaux",
+      "date": "2026-03-25",
+      "lignes": 6822,
+      "avec_prix": 6554
+    },
+    {
+      "ville": "Bordeaux",
+      "date": "2026-06-22",
+      "lignes": 12217,
+      "avec_prix": 8413
+    },
+    {
+      "ville": "Bordeaux",
+      "date": "2026-09-17",
+      "lignes": 12063,
+      "avec_prix": 7722
+    },
+    {
+      "ville": "Lyon",
+      "date": "2025-12-22",
+      "lignes": 9800,
+      "avec_prix": 0
+    },
+    {
+      "ville": "Lyon",
+      "date": "2026-03-25",
+      "lignes": 4403,
+      "avec_prix": 4230
+    },
+    {
+      "ville": "Lyon",
+      "date": "2026-06-22",
+      "lignes": 9317,
+      "avec_prix": 5427
+    },
+    {
+      "ville": "Lyon",
+      "date": "2026-09-17",
+      "lignes": 9201,
+      "avec_prix": 5069
+    },
+    {
+      "ville": "Paris",
+      "date": "2025-12-13",
+      "lignes": 82045,
+      "avec_prix": 0
+    },
+    {
+      "ville": "Paris",
+      "date": "2026-03-21",
+      "lignes": 38075,
+      "avec_prix": 35948
+    },
+    {
+      "ville": "Paris",
+      "date": "2026-06-16",
+      "lignes": 77679,
+      "avec_prix": 48402
+    },
+    {
+      "ville": "Paris",
+      "date": "2026-09-16",
+      "lignes": 77149,
+      "avec_prix": 43537
+    },
+    {
+      "ville": "Pays Basque",
+      "date": "2025-12-25",
+      "lignes": 11311,
+      "avec_prix": 0
+    },
+    {
+      "ville": "Pays Basque",
+      "date": "2026-03-26",
+      "lignes": 11519,
+      "avec_prix": 8912
+    },
+    {
+      "ville": "Pays Basque",
+      "date": "2026-06-23",
+      "lignes": 12081,
+      "avec_prix": 9600
+    },
+    {
+      "ville": "Pays Basque",
+      "date": "2026-09-19",
+      "lignes": 11785,
+      "avec_prix": 8358
+    }
+  ],
+  "lignes_brutes": 397647,
+  "doublons_supprimes": 0,
+  "sans_prix": 205475,
+  "aberrantes_supprimees": 3844,
+  "bornes_prix": {
+    "Bordeaux": [
+      26.9,
+      680.3
+    ],
+    "Lyon": [
+      29.5,
+      570.9
+    ],
+    "Paris": [
+      42.4,
+      1838.8
+    ],
+    "Pays Basque": [
+      36.0,
+      1153.6
+    ]
+  },
+  "lignes_finales": 188328,
+  "annonces_uniques": 86075,
+  "manquants_restants": 0
+}

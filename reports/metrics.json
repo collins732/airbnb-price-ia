@@ -1,0 +1,158 @@
+{
+  "resultats": [
+    {
+      "modele": "Régression linéaire simple (voyageurs)",
+      "r2_test": 0.266,
+      "rmse_test": 189.7,
+      "mae_test": 120.0,
+      "mape_test": 42.8,
+      "r2_train": 0.272
+    },
+    {
+      "modele": "Régression linéaire multiple",
+      "r2_test": 0.504,
+      "rmse_test": 156.0,
+      "mae_test": 93.2,
+      "mape_test": 32.5,
+      "r2_train": 0.535
+    },
+    {
+      "modele": "Régression linéaire multiple – log(prix)",
+      "r2_test": 0.385,
+      "rmse_test": 173.7,
+      "mae_test": 82.2,
+      "mape_test": 23.9,
+      "r2_train": 0.461
+    },
+    {
+      "modele": "Random Forest – log(prix)",
+      "r2_test": 0.663,
+      "rmse_test": 128.5,
+      "mae_test": 66.0,
+      "mape_test": 19.5,
+      "r2_train": 0.852
+    },
+    {
+      "modele": "Gradient Boosting – log(prix)",
+      "r2_test": 0.699,
+      "rmse_test": 121.5,
+      "mae_test": 62.3,
+      "mape_test": 18.2,
+      "r2_train": 0.785
+    }
+  ],
+  "meilleur": "Gradient Boosting – log(prix)",
+  "regression_simple": {
+    "intercept": 41.79,
+    "pente": 58.25
+  },
+  "couverture_fourchette": 0.859,
+  "n_train": 150720,
+  "n_test": 37608,
+  "par_ville": [
+    {
+      "ville": "Bordeaux",
+      "r2": 0.77,
+      "mae": 30.2,
+      "prix_median": 106.0,
+      "n": 4370.0
+    },
+    {
+      "ville": "Lyon",
+      "r2": 0.642,
+      "mae": 28.6,
+      "prix_median": 104.0,
+      "n": 2886.0
+    },
+    {
+      "ville": "Paris",
+      "r2": 0.663,
+      "mae": 74.2,
+      "prix_median": 215.0,
+      "n": 25146.0
+    },
+    {
+      "ville": "Pays Basque",
+      "r2": 0.742,
+      "mae": 50.6,
+      "prix_median": 143.8,
+      "n": 5206.0
+    }
+  ],
+  "importance": {
+    "latitude": 24.57,
+    "accommodates": 18.352,
+    "minimum_nights": 16.724,
+    "bedrooms": 11.99,
+    "longitude": 9.054,
+    "availability_365": 8.828,
+    "ville": 8.154,
+    "reviews_per_month": 3.608,
+    "bathrooms": 3.512,
+    "host_listings_count": 3.219,
+    "review_scores_rating": 2.35,
+    "property_type": 1.686,
+    "climatisation": 1.508,
+    "review_scores_cleanliness": 1.422,
+    "room_type": 1.325,
+    "number_of_reviews": 1.234,
+    "nb_equipements": 1.182,
+    "lave_vaisselle": 1.118,
+    "review_scores_location": 1.026,
+    "piscine": 0.992,
+    "mois": 0.973,
+    "quartier": 0.859,
+    "review_scores_value": 0.669,
+    "host_is_superhost": 0.48,
+    "bathroom_shared": 0.428,
+    "wifi": 0.313,
+    "ascenseur": 0.286,
+    "parking": 0.242,
+    "balcon_terrasse": 0.223,
+    "beds": 0.115,
+    "lave_linge": 0.105,
+    "cuisine": 0.054,
+    "has_reviews": 0.0,
+    "vue_mer": -0.004
+  },
+  "features": {
+    "cat": [
+      "ville",
+      "quartier",
+      "room_type",
+      "property_type"
+    ],
+    "num": [
+      "latitude",
+      "longitude",
+      "accommodates",
+      "bedrooms",
+      "beds",
+      "bathrooms",
+      "bathroom_shared",
+      "nb_equipements",
+      "wifi",
+      "cuisine",
+      "climatisation",
+      "lave_linge",
+      "lave_vaisselle",
+      "parking",
+      "ascenseur",
+      "piscine",
+      "balcon_terrasse",
+      "vue_mer",
+      "minimum_nights",
+      "availability_365",
+      "number_of_reviews",
+      "reviews_per_month",
+      "has_reviews",
+      "review_scores_rating",
+      "review_scores_cleanliness",
+      "review_scores_location",
+      "review_scores_value",
+      "host_is_superhost",
+      "host_listings_count",
+      "mois"
+    ]
+  }
+}

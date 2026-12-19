@@ -1,0 +1,447 @@
+{
+ "villes": [
+  "Bordeaux",
+  "Lyon",
+  "Paris",
+  "Pays Basque"
+ ],
+ "nb_fichiers": 16,
+ "fichiers": [
+  {
+   "ville": "Bordeaux",
+   "date": "2025-12-22",
+   "lignes": 12180,
+   "avec_prix": 0
+  },
+  {
+   "ville": "Bordeaux",
+   "date": "2026-03-25",
+   "lignes": 6822,
+   "avec_prix": 6554
+  },
+  {
+   "ville": "Bordeaux",
+   "date": "2026-06-22",
+   "lignes": 12217,
+   "avec_prix": 8413
+  },
+  {
+   "ville": "Bordeaux",
+   "date": "2026-09-17",
+   "lignes": 12063,
+   "avec_prix": 7722
+  },
+  {
+   "ville": "Lyon",
+   "date": "2025-12-22",
+   "lignes": 9800,
+   "avec_prix": 0
+  },
+  {
+   "ville": "Lyon",
+   "date": "2026-03-25",
+   "lignes": 4403,
+   "avec_prix": 4230
+  },
+  {
+   "ville": "Lyon",
+   "date": "2026-06-22",
+   "lignes": 9317,
+   "avec_prix": 5427
+  },
+  {
+   "ville": "Lyon",
+   "date": "2026-09-17",
+   "lignes": 9201,
+   "avec_prix": 5069
+  },
+  {
+   "ville": "Paris",
+   "date": "2025-12-13",
+   "lignes": 82045,
+   "avec_prix": 0
+  },
+  {
+   "ville": "Paris",
+   "date": "2026-03-21",
+   "lignes": 38075,
+   "avec_prix": 35948
+  },
+  {
+   "ville": "Paris",
+   "date": "2026-06-16",
+   "lignes": 77679,
+   "avec_prix": 48402
+  },
+  {
+   "ville": "Paris",
+   "date": "2026-09-16",
+   "lignes": 77149,
+   "avec_prix": 43537
+  },
+  {
+   "ville": "Pays Basque",
+   "date": "2025-12-25",
+   "lignes": 11311,
+   "avec_prix": 0
+  },
+  {
+   "ville": "Pays Basque",
+   "date": "2026-03-26",
+   "lignes": 11519,
+   "avec_prix": 8912
+  },
+  {
+   "ville": "Pays Basque",
+   "date": "2026-06-23",
+   "lignes": 12081,
+   "avec_prix": 9600
+  },
+  {
+   "ville": "Pays Basque",
+   "date": "2026-09-19",
+   "lignes": 11785,
+   "avec_prix": 8358
+  }
+ ],
+ "lignes_brutes": 397647,
+ "sans_prix": 205475,
+ "aberrantes": 3844,
+ "lignes_finales": 188328,
+ "annonces_uniques": 86075,
+ "bornes": {
+  "Bordeaux": [
+   26.9,
+   680.3
+  ],
+  "Lyon": [
+   29.5,
+   570.9
+  ],
+  "Paris": [
+   42.4,
+   1838.8
+  ],
+  "Pays Basque": [
+   36.0,
+   1153.6
+  ]
+ },
+ "prix_median_ville": {
+  "Bordeaux": 108.0,
+  "Lyon": 108.67,
+  "Paris": 216.0,
+  "Pays Basque": 143.0
+ },
+ "nb_ville": {
+  "Bordeaux": 22235,
+  "Lyon": 14431,
+  "Paris": 125329,
+  "Pays Basque": 26333
+ },
+ "cap_labels": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8"
+ ],
+ "cap": {
+  "Bordeaux": [
+   46.0,
+   80.0,
+   97.0,
+   124.0,
+   162.0,
+   206.0,
+   262.0,
+   319.0
+  ],
+  "Lyon": [
+   54.0,
+   92.0,
+   108.0,
+   128.0,
+   164.0,
+   183.0,
+   207.0,
+   268.0
+  ],
+  "Paris": [
+   90.0,
+   160.0,
+   194.0,
+   257.0,
+   337.0,
+   420.0,
+   467.0,
+   593.0
+  ],
+  "Pays Basque": [
+   54.0,
+   101.0,
+   116.0,
+   137.0,
+   174.0,
+   237.0,
+   311.0,
+   419.0
+  ]
+ },
+ "room": {
+  "Entire home/apt": {
+   "Bordeaux": 123.0,
+   "Lyon": 116.5,
+   "Paris": 224.67,
+   "Pays Basque": 155.0
+  },
+  "Hotel room": {
+   "Bordeaux": 174.0,
+   "Lyon": 201.0,
+   "Paris": 287.1,
+   "Pays Basque": 108.0
+  },
+  "Private room": {
+   "Bordeaux": 59.0,
+   "Lyon": 66.19,
+   "Paris": 146.42,
+   "Pays Basque": 92.0
+  },
+  "Shared room": {
+   "Bordeaux": 31.0,
+   "Lyon": 38.0,
+   "Paris": 65.0,
+   "Pays Basque": 49.0
+  }
+ },
+ "extremes": {
+  "Bordeaux": {
+   "bas": [
+    "Chiquet-Fontaudin",
+    56.0
+   ],
+   "haut": [
+    "Saint-Aubin-de-Médoc",
+    161.25
+   ]
+  },
+  "Lyon": {
+   "bas": [
+    "8e Arrondissement",
+    83.0
+   ],
+   "haut": [
+    "2e Arrondissement",
+    136.5
+   ]
+  },
+  "Paris": {
+   "bas": [
+    "Ménilmontant",
+    148.08499999999998
+   ],
+   "haut": [
+    "Élysée",
+    330.0
+   ]
+  },
+  "Pays Basque": {
+   "bas": [
+    "Cambo-les-Bains",
+    81.345
+   ],
+   "haut": [
+    "Arbonne",
+    286.0
+   ]
+  }
+ },
+ "metrics": {
+  "resultats": [
+   {
+    "modele": "Régression linéaire simple (voyageurs)",
+    "r2_test": 0.266,
+    "rmse_test": 189.7,
+    "mae_test": 120.0,
+    "mape_test": 42.8,
+    "r2_train": 0.272
+   },
+   {
+    "modele": "Régression linéaire multiple",
+    "r2_test": 0.504,
+    "rmse_test": 156.0,
+    "mae_test": 93.2,
+    "mape_test": 32.5,
+    "r2_train": 0.535
+   },
+   {
+    "modele": "Régression linéaire multiple – log(prix)",
+    "r2_test": 0.385,
+    "rmse_test": 173.7,
+    "mae_test": 82.2,
+    "mape_test": 23.9,
+    "r2_train": 0.461
+   },
+   {
+    "modele": "Random Forest – log(prix)",
+    "r2_test": 0.663,
+    "rmse_test": 128.5,
+    "mae_test": 66.0,
+    "mape_test": 19.5,
+    "r2_train": 0.852
+   },
+   {
+    "modele": "Gradient Boosting – log(prix)",
+    "r2_test": 0.699,
+    "rmse_test": 121.5,
+    "mae_test": 62.3,
+    "mape_test": 18.2,
+    "r2_train": 0.785
+   }
+  ],
+  "meilleur": "Gradient Boosting – log(prix)",
+  "regression_simple": {
+   "intercept": 41.79,
+   "pente": 58.25
+  },
+  "couverture_fourchette": 0.859,
+  "n_train": 150720,
+  "n_test": 37608,
+  "par_ville": [
+   {
+    "ville": "Bordeaux",
+    "r2": 0.77,
+    "mae": 30.2,
+    "prix_median": 106.0,
+    "n": 4370.0
+   },
+   {
+    "ville": "Lyon",
+    "r2": 0.642,
+    "mae": 28.6,
+    "prix_median": 104.0,
+    "n": 2886.0
+   },
+   {
+    "ville": "Paris",
+    "r2": 0.663,
+    "mae": 74.2,
+    "prix_median": 215.0,
+    "n": 25146.0
+   },
+   {
+    "ville": "Pays Basque",
+    "r2": 0.742,
+    "mae": 50.6,
+    "prix_median": 143.8,
+    "n": 5206.0
+   }
+  ],
+  "importance": {
+   "latitude": 24.57,
+   "accommodates": 18.352,
+   "minimum_nights": 16.724,
+   "bedrooms": 11.99,
+   "longitude": 9.054,
+   "availability_365": 8.828,
+   "ville": 8.154,
+   "reviews_per_month": 3.608,
+   "bathrooms": 3.512,
+   "host_listings_count": 3.219,
+   "review_scores_rating": 2.35,
+   "property_type": 1.686,
+   "climatisation": 1.508,
+   "review_scores_cleanliness": 1.422,
+   "room_type": 1.325,
+   "number_of_reviews": 1.234,
+   "nb_equipements": 1.182,
+   "lave_vaisselle": 1.118,
+   "review_scores_location": 1.026,
+   "piscine": 0.992,
+   "mois": 0.973,
+   "quartier": 0.859,
+   "review_scores_value": 0.669,
+   "host_is_superhost": 0.48,
+   "bathroom_shared": 0.428,
+   "wifi": 0.313,
+   "ascenseur": 0.286,
+   "parking": 0.242,
+   "balcon_terrasse": 0.223,
+   "beds": 0.115,
+   "lave_linge": 0.105,
+   "cuisine": 0.054,
+   "has_reviews": 0.0,
+   "vue_mer": -0.004
+  },
+  "features": {
+   "cat": [
+    "ville",
+    "quartier",
+    "room_type",
+    "property_type"
+   ],
+   "num": [
+    "latitude",
+    "longitude",
+    "accommodates",
+    "bedrooms",
+    "beds",
+    "bathrooms",
+    "bathroom_shared",
+    "nb_equipements",
+    "wifi",
+    "cuisine",
+    "climatisation",
+    "lave_linge",
+    "lave_vaisselle",
+    "parking",
+    "ascenseur",
+    "piscine",
+    "balcon_terrasse",
+    "vue_mer",
+    "minimum_nights",
+    "availability_365",
+    "number_of_reviews",
+    "reviews_per_month",
+    "has_reviews",
+    "review_scores_rating",
+    "review_scores_cleanliness",
+    "review_scores_location",
+    "review_scores_value",
+    "host_is_superhost",
+    "host_listings_count",
+    "mois"
+   ]
+  }
+ },
+ "n_features": 34,
+ "fichiers_sans_prix": [
+  {
+   "ville": "Bordeaux",
+   "date": "2025-12-22",
+   "lignes": 12180,
+   "avec_prix": 0
+  },
+  {
+   "ville": "Lyon",
+   "date": "2025-12-22",
+   "lignes": 9800,
+   "avec_prix": 0
+  },
+  {
+   "ville": "Paris",
+   "date": "2025-12-13",
+   "lignes": 82045,
+   "avec_prix": 0
+  },
+  {
+   "ville": "Pays Basque",
+   "date": "2025-12-25",
+   "lignes": 11311,
+   "avec_prix": 0
+  }
+ ]
+}
