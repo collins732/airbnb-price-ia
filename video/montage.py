@@ -3,10 +3,10 @@ import subprocess
 from pathlib import Path
 
 ICI = Path(__file__).parent
-IMG, AUD, TMP = ICI / "img", ICI / "audio", ICI / "tmp"
+IMG, AUD, TMP = ICI / "img", ICI / "audio_humain", ICI / "tmp"
 TMP.mkdir(exist_ok=True)
-PAUSE = 1.0  # silence entre deux séquences
-TEMPO = 0.95  # débit de parole légèrement ralenti, plus posé
+PAUSE = 1.2  # silence entre deux séquences
+TEMPO = 1.0  # le débit est déjà ajusté phrase par phrase dans humanize.py
 
 PLAN = {
     1: [("slide-01", .35), ("slide-02", .65)],
@@ -32,7 +32,7 @@ def duree(f):
 
 parts = []
 for seq, plan in PLAN.items():
-    audio = AUD / f"seq{seq:02d}.mp3"
+    audio = AUD / f"seq{seq:02d}.wav"
     d = duree(audio) / TEMPO + PAUSE
     liste = TMP / f"seq{seq:02d}.txt"
     lignes = []
@@ -42,7 +42,7 @@ for seq, plan in PLAN.items():
     liste.write_text("\n".join(lignes))
     out = TMP / f"seq{seq:02d}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(liste), "-i", str(audio),
-                    "-af", f"atempo={TEMPO},apad=pad_dur={PAUSE}", "-vf", "scale=1920:1080,format=yuv420p,fps=12",
+                    "-af", f"loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur={PAUSE}", "-vf", "scale=1920:1080,format=yuv420p,fps=12",
                     "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "20",
                     "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-t", f"{d:.3f}", str(out)], check=True)
     parts.append(out)
