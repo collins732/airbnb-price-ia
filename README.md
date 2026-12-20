@@ -17,6 +17,12 @@ Une IA qui propose le prix par nuit d'un logement Airbnb à partir de ses caract
 | Erreur moyenne (MAE) | **62,3 € par nuit** |
 | Fourchette de prix proposée | contient 86 % des vrais prix |
 
+## Présentation
+
+- Vidéo (15 min) : [`video/Presentation_Projet_IA_AirBnB.mp4`](video/Presentation_Projet_IA_AirBnB.mp4)
+- Slides : [`slides/Projet_IA_AirBnB.pptx`](slides/Projet_IA_AirBnB.pptx) · [PDF](slides/Projet_IA_AirBnB.pdf)
+- Script de narration : [`slides/script_narration.md`](slides/script_narration.md)
+
 ## Contenu du repo
 
 ```
