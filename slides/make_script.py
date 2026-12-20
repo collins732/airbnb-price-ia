@@ -38,10 +38,12 @@ mois_sans_prix = "décembre 2025" if sans_prix else ""
 ext = D["extremes"]
 
 SEQ = []
+VOIX = []
 
 
 def seq(titre, ecran, texte):
     SEQ.append((titre, ecran, " ".join(texte.split())))
+    VOIX.append("collins" if len(SEQ) <= 6 else "prosper")
 
 
 seq("Introduction", ["Slide 1 (titre), puis slide 2 (le problème)"], f"""
@@ -49,10 +51,10 @@ Bonjour, je suis Collins Lemogo Kamnen, et avec Prosper Sie Sib, nous allons vou
 prédire le prix d'une nuit sur Airbnb. L'idée de départ est simple. Quand un propriétaire met son logement en location,
 il doit choisir un prix. S'il est trop cher, personne ne réserve. S'il est trop bas, il perd de l'argent.
 Notre objectif était donc de construire une IA qui, à partir des caractéristiques d'un logement, propose le bon prix par nuit.
-On a travaillé sur {liste(villes)}, avec toutes les dates publiées par Inside Airbnb.
+On a travaillé sur {liste(villes).replace("et Pays Basque", "et le Pays Basque")}, avec toutes les dates publiées par Inside Airbnb.
 Au total, on est partis de {n(D['lignes_brutes'])} annonces brutes, et pour un logement qu'il n'a jamais vu,
-notre modèle final se trompe en général d'environ {n(best['mape_test'])} pour cent du prix. Je ne vais pas vous lire les slides : je vais surtout vous montrer le code,
-et vous expliquer pourquoi on a fait chaque choix.
+notre modèle final se trompe en général d'environ {n(best['mape_test'])} pour cent du prix. Nous n'allons pas vous lire les slides : nous allons surtout vous montrer le code,
+et vous expliquer pourquoi on a fait chaque choix. Je commence par les données, puis Prosper présentera la partie modélisation et l'application.
 """)
 
 seq("Démarche et organisation du code", ["Slide 3 (les 5 étapes)", "Puis l'arborescence du repo GitHub : src/, app/, notebooks/, models/, reports/"], f"""
@@ -91,7 +93,7 @@ et dix indicateurs à zéro ou un : wifi, cuisine, climatisation, piscine, parki
 """)
 
 b = D["bornes"]
-bornes_txt = ", ".join(f"{v} entre {n(b[v][0])} et {n(b[v][1])} euros" for v in villes)
+bornes_txt = ", ".join(f"{'le Pays Basque' if v == 'Pays Basque' else v} entre {n(b[v][0])} et {n(b[v][1])} euros" for v in villes)
 seq("Nettoyage : fusion, valeurs manquantes et aberrantes", ["Code : src/prepare.py — fonction main (sans prix, bornes par ville, fillna)", "Puis slide 5 (graphique du nettoyage)"], f"""
 Une fois chaque fichier nettoyé, on les fusionne. On supprime d'abord les doublons, c'est-à-dire une même annonce
 présente deux fois dans le même fichier. Ensuite vient une décision importante : les annonces sans prix.
@@ -107,7 +109,8 @@ Un nombre de chambres manquant est remplacé par la médiane des logements de m�
 Au final, on passe de {n(D['lignes_brutes'])} lignes à {n(D['lignes_finales'])} lignes propres, sans aucune valeur manquante.
 """)
 
-cap_txt = " ".join(f"À {v}, le prix médian est de {n(D['prix_median_ville'][v])} euros, avec un quartier le moins cher autour de {n(ext[v]['bas'][1])} euros et le plus cher autour de {n(ext[v]['haut'][1])} euros." for v in villes)
+a_ville = lambda v: "Au Pays Basque" if v == "Pays Basque" else f"À {v}"
+cap_txt = " ".join(f"{a_ville(v)}, le prix médian est de {n(D['prix_median_ville'][v])} euros, avec un quartier le moins cher autour de {n(ext[v]['bas'][1])} euros et le plus cher autour de {n(ext[v]['haut'][1])} euros." for v in villes)
 ent = D["room"].get("Entire home/apt", {}); pr = D["room"].get("Private room", {})
 seq("Analyse descriptive", ["Slide 6 (prix selon le nombre de voyageurs)", "Slide 7 (logement entier vs chambre)", "Option : notebook projet_airbnb.ipynb, section 4"], f"""
 Avant de modéliser, on a analysé les données pour comprendre ce qui fait le prix. {cap_txt}
@@ -120,7 +123,7 @@ ou la climatisation, sont associés à des prix plus élevés.
 """)
 
 seq("Préparer les variables pour l'IA", ["Slide 8 (les 4 blocs)", "Code : src/train.py — listes CAT et NUM, fonction encodeur, fonction log_cible"], f"""
-Pour qu'un modèle puisse apprendre, toutes les variables doivent être des nombres. Dans train point py, on sépare deux listes.
+Merci Collins. Je prends le relais pour la partie intelligence artificielle. Pour qu'un modèle puisse apprendre, toutes les variables doivent être des nombres. Dans train point py, on sépare deux listes.
 Les variables catégorielles : la ville, le quartier, le type de location et le type de bien.
 On les transforme avec un One Hot Encoder : une colonne zéro ou un par modalité. On a mis un min frequency à vingt,
 pour regrouper les quartiers trop rares, sinon le modèle apprendrait par cœur des cas isolés.
@@ -166,7 +169,7 @@ on mélange une variable au hasard, et on regarde de combien l'erreur augmente. 
 La position géographique arrive en tête : à Paris, quelques centaines de mètres changent beaucoup le prix. Ça confirme notre analyse de départ.
 """)
 
-pv = " ".join(f"À {v['ville']}, le R deux est de {n(v['r2'], 2)}, avec une erreur moyenne de {n(v['mae'])} euros." for v in M["par_ville"])
+pv = " ".join(f"{'Au Pays Basque' if v['ville'] == 'Pays Basque' else 'À ' + v['ville']}, le R deux est de {n(v['r2'], 2)}, avec une erreur moyenne de {n(v['mae'])} euros." for v in M["par_ville"])
 seq("Une fourchette de prix", ["Slide 13 (prédit vs réel + fourchette)", "Code : src/train.py — boucle des modèles quantiles (loss='quantile')"], f"""
 Un prix seul, c'est bien, mais un propriétaire a aussi besoin de savoir à quel point il peut s'en écarter.
 On a donc entraîné deux modèles supplémentaires, avec une perte quantile : l'un estime le prix bas, à cinq pour cent,
@@ -210,7 +213,7 @@ Pour aller plus loin, on pourrait analyser le texte des annonces, ajouter la dis
 et réentraîner le modèle automatiquement à chaque nouvelle collecte.
 En résumé : on a récupéré et nettoyé {n(D['lignes_finales'])} annonces sur {len(villes)} villes, on est passés d'un R deux de {n(simple['r2_test'], 2)}
 avec une régression simple à {n(best['r2_test'], 2)} avec le Gradient Boosting, et on a une Web App qu'un propriétaire peut utiliser directement.
-Tout le code est disponible sur notre repo GitHub. Merci pour votre attention.
+Tout le code est disponible sur notre repo GitHub. Collins et moi vous remercions pour votre attention.
 """)
 
 # ---------- écriture ----------
@@ -220,9 +223,9 @@ lignes = ["# Script de narration – Projet IA AirBnB", "",
           "Mode d'emploi : colle le texte de chaque séquence dans ElevenLabs (ta voix), télécharge l'audio et nomme-le "
           "`seq01.mp3`, `seq02.mp3`… Les lignes « À l'écran » ne sont pas à lire : elles servent au montage.", ""]
 for i, (titre, ecran, texte) in enumerate(SEQ, 1):
-    lignes += [f"## Séquence {i:02d} – {titre}", "", "**À l'écran :** " + " · ".join(ecran), "",
+    lignes += [f"## Séquence {i:02d} – {titre} (voix : {VOIX[i-1]})", "", "**À l'écran :** " + " · ".join(ecran), "",
                f"_({len(texte.split())} mots, ≈ {len(texte.split()) / 150 * 60:.0f} s)_", "", texte, ""]
 (ICI / "script_narration.md").write_text("\n".join(lignes), encoding="utf-8")
-json.dump([{"seq": i, "titre": t, "ecran": e, "texte": x} for i, (t, e, x) in enumerate(SEQ, 1)],
+json.dump([{"seq": i, "titre": t, "ecran": e, "texte": x, "voix": VOIX[i-1]} for i, (t, e, x) in enumerate(SEQ, 1)],
           open(ICI / "script_narration.json", "w"), ensure_ascii=False, indent=1)
 print(f"{len(SEQ)} séquences, {total} mots, ~{total / 150:.1f} min")
